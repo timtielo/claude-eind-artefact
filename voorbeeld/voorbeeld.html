@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Voorbeeld eind-artefact</title>
+<link rel="icon" href="">
+</head>
+<body>
+<style>
+:root{
+  --navy:#0b2027; --orange:#e96020; --orange-deep:#bf4c0e; --teal:#70a9a1;
+  --steel:#40798c; --sage:#cfd7c7; --cream:#f6f1d1; --paper:#fbfaf7;
+  --ink:#0b2027; --muted:#5d6b70; --line:#e3e1da; --white:#fff;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:'Rubik',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+  font-size:16px; line-height:1.6; font-weight:300;
+}
+.wrap{max-width:900px; margin:0 auto; padding:28px 20px 120px}
+
+/* kop */
+.top{border-bottom:3px solid var(--navy); padding-bottom:22px; margin-bottom:8px}
+.eyebrow{font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--orange-deep); font-weight:600; margin:0 0 8px}
+h1{font-size:clamp(26px,5vw,38px); line-height:1.15; margin:0 0 10px; font-weight:600; letter-spacing:-.01em}
+.lede{margin:0; color:var(--muted); max-width:62ch}
+.lede b{color:var(--ink); font-weight:500}
+
+/* voortgang */
+.bar{position:sticky; top:0; z-index:20; background:var(--paper); padding:14px 0 12px; margin-bottom:22px;
+     border-bottom:1px solid var(--line); display:flex; gap:14px; align-items:center; flex-wrap:wrap}
+.track{flex:1 1 200px; height:8px; background:var(--line); border-radius:99px; overflow:hidden; min-width:140px}
+.fill{height:100%; width:0; background:var(--teal); border-radius:99px; transition:width .25s ease}
+.count{font-size:13px; color:var(--muted); font-variant-numeric:tabular-nums; white-space:nowrap}
+.count b{color:var(--ink); font-weight:600}
+
+/* meeting */
+.meet{margin:0 0 34px; background:var(--white); border:1px solid var(--line); border-radius:14px; overflow:hidden}
+.mhead{display:flex; gap:16px; justify-content:space-between; align-items:flex-start; flex-wrap:wrap;
+       padding:20px 22px 14px; background:var(--navy); color:#fff}
+.mhead h2{margin:0 0 4px; font-size:21px; font-weight:600; letter-spacing:-.01em}
+.meta{margin:0; font-size:13px; color:#b9c6cb; line-height:1.5}
+.met{color:#8fa3aa}
+.nlink{font-size:13px; color:var(--cream); text-decoration:none; border-bottom:1px solid rgba(246,241,209,.4); white-space:nowrap; padding-bottom:1px}
+.nlink:hover{border-bottom-color:var(--cream)}
+.intro{margin:0; padding:16px 22px; background:var(--cream); font-size:14.5px; color:#3d4a4f; border-bottom:1px solid var(--line)}
+.intro code{background:rgba(11,32,39,.08); padding:1px 5px; border-radius:4px; font-size:12.5px;
+            font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace}
+
+/* items */
+.items{list-style:none; margin:0; padding:0; counter-reset:it}
+.item{padding:18px 22px; border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.item.zwaar{background:#fff9f5; box-shadow:inset 3px 0 0 var(--orange)}
+.itop{display:flex; gap:12px; align-items:flex-start}
+.bullet{counter-increment:it; flex:0 0 24px; height:24px; border-radius:50%; background:var(--navy); color:#fff;
+        font-size:12px; font-weight:600; display:grid; place-items:center; margin-top:2px}
+.bullet::before{content:counter(it)}
+.item.zwaar .bullet{background:var(--orange)}
+.ibody{flex:1 1 auto; min-width:0}
+.ttl{margin:0; font-size:16px; font-weight:500; line-height:1.45}
+.ctx{margin:9px 0 0; font-size:14px; color:var(--muted); background:#f4f5f2; border-left:3px solid var(--sage);
+     padding:10px 13px; border-radius:0 8px 8px 0}
+.item.zwaar .ctx{background:#fff; border-left-color:var(--orange)}
+.ctx b{color:var(--ink); font-weight:500}
+.ctx code{background:rgba(11,32,39,.07); padding:1px 5px; border-radius:4px; font-size:12.5px;
+          font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace; word-break:break-all}
+
+/* bediening */
+.ctrl{margin:13px 0 0 36px; display:flex; flex-direction:column; gap:9px; align-items:stretch}
+.seg{display:flex; flex-wrap:wrap; gap:6px}
+.opt{font:inherit; font-size:13px; font-weight:400; padding:7px 13px; border-radius:99px; cursor:pointer;
+     border:1px solid var(--line); background:var(--white); color:var(--muted); transition:all .12s ease}
+.opt:hover{border-color:var(--steel); color:var(--ink)}
+.opt[aria-pressed="true"]{color:#fff; border-color:transparent; font-weight:500}
+.opt[data-v="gedaan"][aria-pressed="true"]{background:#2f7d5f}
+.opt[data-v="bezig"][aria-pressed="true"]{background:var(--steel)}
+.opt[data-v="open"][aria-pressed="true"]{background:var(--orange-deep)}
+.opt[data-v="vervalt"][aria-pressed="true"]{background:#7b8489}
+.note{width:100%; min-width:0; font:inherit; font-size:14px; line-height:1.5; padding:8px 11px;
+      border:1px solid var(--line); border-radius:8px; background:var(--white); color:var(--ink);
+      resize:vertical; overflow:auto; min-height:74px; max-height:340px; display:block}
+.note:focus{outline:2px solid var(--steel); outline-offset:-1px; border-color:transparent}
+.note::placeholder{color:#9aa5a9}
+
+/* keuzevraag A t/m E */
+.item.kies .bullet{background:var(--steel)}
+.opties{flex-direction:column; gap:6px}
+.kop-optie{display:flex; align-items:flex-start; gap:11px; width:100%; text-align:left;
+  border-radius:9px; padding:10px 13px; font-size:14px; line-height:1.45}
+.kop-optie .letter{flex:0 0 auto; font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:12px; font-weight:600; color:#35606f}
+/* basis 0, niet auto: anders wrapt de tekst onder de letter zodra de regel krap wordt */
+.kop-optie .otxt{flex:1 1 0; min-width:0}
+.kop-optie .advies-l{flex:0 0 auto; margin-left:auto; font-size:11px; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--orange-deep); font-weight:600}
+.kop-optie[aria-pressed="true"]{background:var(--navy); color:#fff}
+.kop-optie[aria-pressed="true"] .letter{color:var(--cream)}
+.kop-optie[aria-pressed="true"] .advies-l{color:var(--cream)}
+
+/* document ter beoordeling, voluit op de pagina */
+.docblok{margin:0 22px 4px; padding:16px 18px; background:var(--paper); border:1px solid var(--line);
+  border-radius:10px}
+.dkop{display:block; font-size:11.5px; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--orange-deep); font-weight:600; margin-bottom:9px}
+.dtekst{white-space:pre-wrap; font-size:14.5px; line-height:1.62; color:#3d4a4f; user-select:all}
+.dtekst b{color:var(--ink); font-weight:500}
+
+/* tabel, o.a. de aannames */
+.tblwrap{margin:0 22px 4px; overflow-x:auto}
+.tbl{width:100%; border-collapse:collapse; font-size:14px; min-width:340px}
+.tbl th{text-align:left; font-size:11.5px; letter-spacing:.08em; text-transform:uppercase;
+  color:var(--muted); font-weight:600; padding:9px 12px; background:#f4f5f2; border-bottom:1px solid var(--line)}
+.tbl td{padding:11px 12px; border-bottom:1px solid var(--line); color:var(--muted); vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td:first-child{color:var(--ink); font-weight:500; width:34%}
+.tbl code{background:rgba(11,32,39,.07); padding:1px 5px; border-radius:4px; font-size:12.5px;
+  font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace}
+
+/* sectiebreed notitieveld */
+.secnote-wrap{padding:16px 22px 20px; border-top:1px solid var(--line); background:#fcfcfa}
+.meet > .secnote-wrap:first-of-type{border-top:0}
+.snkop{display:block; font-size:11.5px; letter-spacing:.08em; text-transform:uppercase;
+  color:var(--muted); font-weight:600; margin-bottom:8px}
+.secnote{min-height:56px}
+
+/* kruisverwijzingen naar andere lopende pagina's */
+.kruis{display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 0}
+.kruis a{font-size:13px; text-decoration:none; color:var(--muted); background:var(--white);
+  border:1px solid var(--line); border-radius:99px; padding:6px 13px; white-space:nowrap}
+.kruis a:hover{border-color:var(--steel); color:var(--ink)}
+
+/* zelf toevoegen */
+.add{background:var(--white); border:1px solid var(--line); border-radius:14px; padding:20px 22px; margin:0 0 30px}
+.add h2{margin:0 0 4px; font-size:20px; font-weight:600}
+.add .sub{margin:0 0 14px; font-size:14px; color:var(--muted); max-width:62ch}
+.addrow{display:flex; gap:8px; flex-wrap:wrap}
+.addrow input{flex:1 1 260px; min-width:0; font:inherit; font-size:15px; padding:10px 12px;
+  border:1px solid var(--line); border-radius:9px; background:var(--paper); color:var(--ink)}
+.addrow input:focus{outline:2px solid var(--steel); outline-offset:-1px; border-color:transparent}
+.addbtn{font:inherit; font-size:14px; font-weight:500; padding:10px 18px; border-radius:9px; cursor:pointer;
+  border:1px solid var(--orange-deep); background:var(--orange-deep); color:#fff}
+.addbtn:hover{background:var(--orange)}
+.eigen{list-style:none; margin:14px 0 0; padding:0}
+.eigen:empty{margin:0}
+.eigen li{display:flex; gap:10px; align-items:flex-start; padding:11px 0; border-top:1px solid var(--line)}
+.eigen .etxt{flex:1 1 auto; min-width:0; font-size:15px; line-height:1.45; word-break:break-word}
+.eigen .del{flex:0 0 auto; font:inherit; font-size:13px; padding:4px 10px; border-radius:99px; cursor:pointer;
+  border:1px solid var(--line); background:var(--white); color:var(--muted)}
+.eigen .del:hover{border-color:var(--orange-deep); color:var(--orange-deep)}
+.eigen .mark{flex:0 0 8px; height:8px; border-radius:50%; background:var(--orange); margin-top:8px}
+
+/* vragen */
+.qs{background:var(--navy); color:#fff; border-radius:14px; padding:22px; margin:0 0 30px}
+.qs h2{margin:0 0 6px; font-size:20px; font-weight:600}
+.qs .sub{margin:0 0 18px; font-size:14px; color:#b9c6cb; max-width:60ch}
+.qs ol{margin:0; padding:0 0 0 20px}
+.qs li{margin:0 0 18px}
+.qs li:last-child{margin-bottom:0}
+.qt{margin:0 0 3px; font-weight:500; font-size:15.5px}
+.qd{margin:0 0 9px; font-size:14px; color:#b9c6cb}
+.qnote{background:rgba(255,255,255,.07); border-color:rgba(255,255,255,.22); color:#fff; min-height:86px}
+.qnote::placeholder{color:#8fa3aa}
+.qnote:focus{outline-color:var(--cream)}
+
+/* antwoorden als tekst, terugval als de clipboard-API dichtzit */
+.uitvoer{background:var(--white); border:1px solid var(--line); border-radius:14px;
+  padding:20px 22px; margin:0 0 30px}
+.uitvoer h2{margin:0 0 4px; font-size:20px; font-weight:600}
+.uitvoer .sub{margin:0 0 14px; font-size:14px; color:var(--muted); max-width:62ch}
+.uitvoertekst{width:100%; font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:13px; line-height:1.55; padding:12px 14px; border:1px solid var(--line);
+  border-radius:9px; background:var(--paper); color:var(--ink); resize:vertical;
+  -webkit-user-select:all; user-select:all}
+
+/* voet */
+.foot{position:fixed; left:0; right:0; bottom:0; background:var(--white); border-top:1px solid var(--line);
+      padding:12px 20px; display:flex; gap:10px; justify-content:center; align-items:center; flex-wrap:wrap;
+      box-shadow:0 -3px 16px rgba(11,32,39,.07); z-index:30}
+.btn{font:inherit; font-size:14px; font-weight:500; padding:11px 18px; border-radius:9px; cursor:pointer; border:1px solid var(--navy);
+     background:var(--navy); color:#fff; transition:all .12s ease}
+.btn:hover{background:#16323c}
+.btn.sec{background:var(--white); color:var(--navy)}
+.btn.sec:hover{background:var(--cream)}
+.saved{font-size:13px; color:var(--muted); flex-basis:100%; text-align:center; margin:0}
+@media (max-width:520px){
+  .wrap{padding:20px 15px 200px}
+  .ctrl{margin-left:0}
+  .opt{padding:8px 12px}
+  .docblok,.tblwrap{margin-left:15px; margin-right:15px}
+  /* Drie kolommen proza passen niet op 375px. Zijwaarts scrollen verbergt de laatste kolom
+     zonder dat je het ziet, dus stapelen we elke rij tot een blok met de kop als label. */
+  .tblwrap{overflow-x:visible}
+  .tbl{min-width:0}
+  .tbl thead{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+  .tbl tr{display:block; padding:14px 0; border-bottom:1px solid var(--line)}
+  .tbl tr:last-child{border-bottom:0}
+  .tbl td{display:block; padding:0 0 10px; border-bottom:0; width:auto}
+  .tbl td:last-child{padding-bottom:0}
+  .tbl td:first-child{width:auto; font-size:15px}
+  .tbl td[data-label]:not(:first-child)::before{
+    content:attr(data-label); display:block; font-size:10.5px; letter-spacing:.08em;
+    text-transform:uppercase; color:var(--orange-deep); font-weight:600; margin:0 0 3px}
+  .kop-optie .advies-l{margin-left:0; flex-basis:100%; padding-left:23px}
+  .kop-optie{flex-wrap:wrap}
+  .foot{padding:9px 12px; gap:7px}
+  .btn{font-size:13px; padding:10px 12px; flex:1 1 0; min-width:0}
+  #copy{flex:1 1 100%}
+  .saved{font-size:11.5px; line-height:1.35}
+}
+@media print{.bar,.foot{display:none} .meet{break-inside:avoid}}
+</style>
+
+<div class="wrap">
+
+  <div class="top">
+    <p class="eyebrow">Eind-artefact &middot; voorbeeld</p>
+    <h1>Zo ziet een afgesloten sessie eruit</h1>
+    <p class="lede">Dit is een <b>voorbeeldpagina</b> met verzonnen inhoud, zodat je de bediening ziet zonder iets te installeren. Klik wat aan, druk onderaan op <b>Kopieer antwoorden</b>, en kijk wat er op je klembord staat. Dat blok plak je in het echt terug in de chat.</p>
+    <nav class="kruis"><a href="#aannames">Aannames</a><a href="#vragen">Vragen</a></nav>
+  </div>
+
+  <div class="bar">
+    <div class="track"><div class="fill" id="fill"></div></div>
+    <p class="count"><b id="done">0</b> van <b>7</b> beantwoord</p>
+  </div>
+
+  
+    <section class="meet" id="gedaan">
+      <header class="mhead">
+        <div>
+          <h2>Wat er gedaan is</h2>
+          <p class="meta">Feitelijk, met bestandsnamen en aantallen. Hier hoef je niets te doen; het staat er zodat je weet waar de rest over gaat.</p>
+        </div>
+        
+      </header>
+      <p class="intro">Een gedaan-blok is een sectie zonder knoppen: alleen <code>ctx</code>-regels en onderaan een notitieveld. Klopt er iets niet, dan schrijf je dat daar.</p>
+      
+      
+      <ol class="items">
+      <li class="item" data-key="gedaan-0">
+        <div class="itop">
+          <span class="bullet"></span>
+          <div class="ibody">
+            <p class="ttl">Vier landingspagina&#x27;s nagelopen op laadtijd</p>
+            <div class="ctx">Grootste winst zat in ongecomprimeerde hero-afbeeldingen: samen 4,1 MB terug naar 380 kB. De rest van de pagina is niet aangeraakt.</div>
+          </div>
+        </div>
+        <div class="ctrl">
+          <div class="seg" role="group" aria-label="Status">
+            <button type="button" class="opt" data-v="gedaan">Gedaan</button>
+            <button type="button" class="opt" data-v="bezig">Mee bezig</button>
+            <button type="button" class="opt" data-v="open">Nog niet</button>
+            <button type="button" class="opt" data-v="vervalt">Vervalt</button>
+          </div>
+          <textarea class="note" rows="3" placeholder="Opmerking, wat je erover kwijt wilt"></textarea>
+        </div>
+      </li>
+      <li class="item" data-key="gedaan-1">
+        <div class="itop">
+          <span class="bullet"></span>
+          <div class="ibody">
+            <p class="ttl">Formulier op de contactpagina losgekoppeld van de client-bundle</p>
+            <div class="ctx">De webhook-URL stond in de JavaScript die de bezoeker meekrijgt. Nu achter een serverless functie, met honeypot-veld.</div>
+          </div>
+        </div>
+        <div class="ctrl">
+          <div class="seg" role="group" aria-label="Status">
+            <button type="button" class="opt" data-v="gedaan">Gedaan</button>
+            <button type="button" class="opt" data-v="bezig">Mee bezig</button>
+            <button type="button" class="opt" data-v="open">Nog niet</button>
+            <button type="button" class="opt" data-v="vervalt">Vervalt</button>
+          </div>
+          <textarea class="note" rows="3" placeholder="Opmerking, wat je erover kwijt wilt"></textarea>
+        </div>
+      </li>
+      <li class="item" data-key="gedaan-2">
+        <div class="itop">
+          <span class="bullet"></span>
+          <div class="ibody">
+            <p class="ttl">Twee kapotte interne links gerepareerd</p>
+            
+          </div>
+        </div>
+        <div class="ctrl">
+          <div class="seg" role="group" aria-label="Status">
+            <button type="button" class="opt" data-v="gedaan">Gedaan</button>
+            <button type="button" class="opt" data-v="bezig">Mee bezig</button>
+            <button type="button" class="opt" data-v="open">Nog niet</button>
+            <button type="button" class="opt" data-v="vervalt">Vervalt</button>
+          </div>
+          <textarea class="note" rows="3" placeholder="Opmerking, wat je erover kwijt wilt"></textarea>
+        </div>
+      </li></ol>
+      <div class="secnote-wrap"><label class="snkop" for="sn-gedaan">Klopt dit beeld?</label><textarea class="note secnote" id="sn-gedaan" rows="2" data-key="sectie-gedaan" data-titel="Wat er gedaan is" placeholder="Alleen als er iets niet klopt"></textarea></div>
+    </section>
+    <section class="meet" id="open">
+      <header class="mhead">
+        <div>
+          <h2>Wat er open staat</h2>
+          <p class="meta">Vier statusknoppen per punt: Gedaan / Mee bezig / Nog niet / Vervalt.</p>
+        </div>
+        
+      </header>
+      
+      
+      
+      <ol class="items">
+      <li class="item" data-key="open-0">
+        <div class="itop">
+          <span class="bullet"></span>
+          <div class="ibody">
+            <p class="ttl">Toegang tot het analytics-account regelen</p>
+            <div class="ctx">Zonder toegang kan de volgende sessie niet meten of de snelheidswinst ook conversie opleverde.</div>
+          </div>
+        </div>
+        <div class="ctrl">
+          <div class="seg" role="group" aria-label="Status">
+            <button type="button" class="opt" data-v="gedaan">Gedaan</button>
+            <button type="button" class="opt" data-v="bezig">Mee bezig</button>
+            <button type="button" class="opt" data-v="open">Nog niet</button>
+            <button type="button" class="opt" data-v="vervalt">Vervalt</button>
+          </div>
+          <textarea class="note" rows="3" placeholder="Bijvoorbeeld: heb ik gisteren gedeeld"></textarea>
+        </div>
+      </li>
+      <li class="item zwaar" data-key="open-1">
+        <div class="itop">
+          <span class="bullet"></span>
+          <div class="ibody">
+            <p class="ttl">Beslissen of de oude blogposts mee migreren</p>
+            <div class="ctx">Achttien posts, waarvan er drie verkeer trekken. De andere vijftien kosten tijd en leveren op het oog niets op.</div>
+          </div>
+        </div>
+        <div class="ctrl">
+          <div class="seg" role="group" aria-label="Status">
+            <button type="button" class="opt" data-v="gedaan">Gedaan</button>
+            <button type="button" class="opt" data-v="bezig">Mee bezig</button>
+            <button type="button" class="opt" data-v="open">Nog niet</button>
+            <button type="button" class="opt" data-v="vervalt">Vervalt</button>
+          </div>
+          <textarea class="note" rows="3" placeholder="Opmerking, wat je erover kwijt wilt"></textarea>
+        </div>
+      </li>
+      <li class="item" data-key="open-2">
+        <div class="itop">
+          <span class="bullet"></span>
+          <div class="ibody">
+            <p class="ttl">Nieuwe teamfoto&#x27;s aanleveren</p>
+            <div class="ctx">De huidige foto's staan er sinds 2023 en twee mensen staan er niet meer op.</div>
+          </div>
+        </div>
+        <div class="ctrl">
+          <div class="seg" role="group" aria-label="Status">
+            <button type="button" class="opt" data-v="gedaan">Gedaan</button>
+            <button type="button" class="opt" data-v="bezig">Mee bezig</button>
+            <button type="button" class="opt" data-v="open">Nog niet</button>
+            <button type="button" class="opt" data-v="vervalt">Vervalt</button>
+          </div>
+          <textarea class="note" rows="3" placeholder="Opmerking, wat je erover kwijt wilt"></textarea>
+        </div>
+      </li></ol>
+      <div class="secnote-wrap"><label class="snkop" for="sn-open">Iets vergeten?</label><textarea class="note secnote" id="sn-open" rows="2" data-key="sectie-open" data-titel="Wat er open staat" placeholder="Alleen als er iets niet klopt"></textarea></div>
+    </section>
+    <section class="meet" id="keuze">
+      <header class="mhead">
+        <div>
+          <h2>Eén besluit dat ik niet zelf kan nemen</h2>
+          <p class="meta">Een keuzevraag: maximaal vijf opties, altijd één met een advies-label.</p>
+        </div>
+        
+      </header>
+      
+      
+      
+      <ol class="items">
+      <li class="item kies" data-key="keuze-0">
+        <div class="itop">
+          <span class="bullet"></span>
+          <div class="ibody">
+            <p class="ttl">Wat doen we met die vijftien blogposts zonder verkeer?</p>
+            <div class="ctx">Migreren kost ongeveer een halve dag. Laten staan op het oude domein kan ook, zolang dat domein blijft draaien.</div>
+          </div>
+        </div>
+        <div class="ctrl">
+          <div class="seg opties" role="group" aria-label="Keuze"><button type="button" class="opt kop-optie advies" data-v="A" data-label="Alleen de drie met verkeer migreren, de rest laten vervallen."><span class="letter">A</span><span class="otxt">Alleen de drie met verkeer migreren, de rest laten vervallen.</span><span class=advies-l>advies</span></button><button type="button" class="opt kop-optie" data-v="B" data-label="Alles migreren, ook wat niets doet."><span class="letter">B</span><span class="otxt">Alles migreren, ook wat niets doet.</span></button><button type="button" class="opt kop-optie" data-v="C" data-label="Niets migreren, met een redirect naar de homepage."><span class="letter">C</span><span class="otxt">Niets migreren, met een redirect naar de homepage.</span></button><button type="button" class="opt kop-optie" data-v="D" data-label="Beslissen na een maand meten."><span class="letter">D</span><span class="otxt">Beslissen na een maand meten.</span></button></div>
+          <textarea class="note" rows="3" placeholder="Toelichting, of iets anders"></textarea>
+        </div>
+      </li></ol>
+      
+    </section>
+    <section class="meet" id="doc">
+      <header class="mhead">
+        <div>
+          <h2>Een tekst die jij moet accorderen</h2>
+          <p class="meta">Moet je een document beoordelen, dan staat het voluit op de pagina. Niet als bestandspad — dan kun je de vraag niet beantwoorden zonder de pagina te verlaten.</p>
+        </div>
+        
+      </header>
+      
+      <div class="docblok"><span class="dkop">Concept mail aan de hostingpartij</span><div class="dtekst">Beste team,
+
+Wij willen het domein van onze klant verhuizen naar een andere hostingomgeving. Kunnen jullie bevestigen dat de verhuiscode binnen vijf werkdagen wordt afgegeven, en of er lopende verplichtingen zijn die dat blokkeren?
+
+Alvast dank,</div></div>
+      
+      
+      <div class="secnote-wrap"><label class="snkop" for="sn-doc">Akkoord, of wat moet er anders?</label><textarea class="note secnote" id="sn-doc" rows="2" data-key="sectie-doc" data-titel="Een tekst die jij moet accorderen" placeholder="Bijvoorbeeld: korter, en noem de klantnaam niet"></textarea></div>
+    </section>
+    <section class="meet" id="aannames">
+      <header class="mhead">
+        <div>
+          <h2>Aannames, zwijgen is akkoord</h2>
+          <p class="meta">Dit is zelf ingevuld. Zeg je niets, dan blijft het zo. De middelste kolom is het punt: daaraan zie je zelf of het misging.</p>
+        </div>
+        
+      </header>
+      
+      
+      <div class="tblwrap"><table class="tbl"><thead><tr><th>Wat ik aannam</th><th>Waaraan je ziet dat het mis is</th><th>Terugdraaien</th></tr></thead><tbody><tr><td data-label="Wat ik aannam">Afbeeldingen naar WebP, kwaliteit 82</td><td data-label="Waaraan je ziet dat het mis is">Een foto ziet er korrelig uit op een groot scherm.</td><td data-label="Terugdraaien">Originelen staan nog in <code>assets/origineel/</code>; opnieuw exporteren is één commando.</td></tr><tr><td data-label="Wat ik aannam">Het honeypot-veld heet <code>bot-field</code>, niet <code>company</code></td><td data-label="Waaraan je ziet dat het mis is">Er komen weer lege inzendingen binnen, of juist geen enkele meer.</td><td data-label="Terugdraaien">Eén regel in het formulier.</td></tr><tr><td data-label="Wat ik aannam">Niets gedeployd — alles staat op een branch</td><td data-label="Waaraan je ziet dat het mis is"><code>git log</code> op <code>main</code> toont vandaag geen commits van mij.</td><td data-label="Terugdraaien">Niets te doen; er is niets live gegaan.</td></tr></tbody></table></div>
+      
+      <div class="secnote-wrap"><label class="snkop" for="sn-aannames">Een aanname die eruit moet?</label><textarea class="note secnote" id="sn-aannames" rows="2" data-key="sectie-aannames" data-titel="Aannames, zwijgen is akkoord" placeholder="Alleen als er iets niet klopt"></textarea></div>
+    </section>
+
+  <section class="add">
+    <h2>Zelf toevoegen</h2>
+    <p class="sub">Wat ik niet heb kunnen zien. Typ het en druk op Enter, het gaat mee in dezelfde kopie of download als de rest.</p>
+    <div class="addrow">
+      <input type="text" id="addinput" placeholder="Bijvoorbeeld: Harun nabellen over de DNS" autocomplete="off">
+      <button type="button" class="addbtn" id="addbtn">Toevoegen</button>
+    </div>
+    <ul class="eigen" id="eigen"></ul>
+  </section>
+
+  <section class="qs">
+    <h2>Twee dingen die ik niet zelf kan uitzoeken</h2>
+    <p class="sub">Vrije tekst, geen knoppen. Alles wat een antwoord van buiten de computer nodig heeft.</p>
+    <ol><li><p class="qt">Blijft het oude domein na de migratie draaien?</p><p class="qd">Bepaalt of een redirect genoeg is of dat alles echt mee moet.</p><textarea class="note qnote" rows="2" data-key="vraag-0" placeholder="Jouw antwoord"></textarea></li><li><p class="qt">Wie levert de nieuwe teamfoto&#x27;s aan, en wanneer ongeveer?</p><p class="qd">Geen datum nodig, een week is genoeg om de planning op te hangen.</p><textarea class="note qnote" rows="2" data-key="vraag-1" placeholder="Jouw antwoord"></textarea></li></ol>
+  </section>
+
+  <section class="uitvoer" id="uitvoerblok" hidden>
+    <h2>Je antwoorden als tekst</h2>
+    <p class="sub">Werkt de kopieerknop niet (dat gebeurt op een telefoon en in een
+    ingesloten pagina), houd dan dit veld ingedrukt, kies Alles selecteren en kopieer.</p>
+    <textarea class="uitvoertekst" id="uitvoertekst" rows="12" readonly></textarea>
+  </section>
+
+</div>
+
+<div class="foot">
+  <button class="btn" id="copy">Kopieer alles voor Claude</button>
+  <button class="btn sec" id="show">Toon als tekst</button>
+  <button class="btn sec" id="dl">Download</button>
+  <button class="btn sec" id="clr">Wissen</button>
+  <p class="saved" id="status">Je antwoorden worden automatisch bewaard in deze browser.</p>
+</div>
+
+<script>
+(function(){
+  var KEY='voorbeeld-eind-artefact';
+  var state=JSON.parse(localStorage.getItem(KEY)||'{}');
+  var items=[].slice.call(document.querySelectorAll('.item'));
+  var notes=[].slice.call(document.querySelectorAll('.note'));
+
+  function grow(t){
+    // Leeg veld: geen inline hoogte, dan bepaalt rows/CSS het en kan er niets vastlopen.
+    if(!t.value){ t.style.height=''; return; }
+    // Breedte 0 betekent dat de layout nog niet staat; meten levert dan onzin op.
+    if(t.getBoundingClientRect().width < 40){ t.style.height=''; return; }
+    t.style.height='auto';
+    t.style.height = Math.min(t.scrollHeight, 340)+'px';
+  }
+  function growAll(){ document.querySelectorAll('.note').forEach(grow); }
+  function save(){ localStorage.setItem(KEY, JSON.stringify(state)); tally(); }
+  // Beantwoord = een status/keuze OF een ingevulde opmerking. Wie een punt uitschrijft in het
+  // notitieveld heeft het beantwoord, ook zonder op een knop te drukken.
+  function beantwoord(key){
+    var s=state[key];
+    return !!(s && (s.v || (s.n||'').trim()));
+  }
+  function tally(){
+    var n=items.filter(function(li){ return beantwoord(li.dataset.key); }).length;
+    document.getElementById('done').textContent=n;
+    document.getElementById('fill').style.width=(items.length? n/items.length*100:0)+'%';
+  }
+
+  items.forEach(function(li){
+    var k=li.dataset.key, st=state[k]||{};
+    li.querySelectorAll('.opt').forEach(function(b){
+      b.setAttribute('aria-pressed', String(st.v===b.dataset.v));
+      b.addEventListener('click', function(){
+        var cur=(state[k]||{}).v;
+        state[k]=state[k]||{};
+        state[k].v = (cur===b.dataset.v) ? '' : b.dataset.v;
+        li.querySelectorAll('.opt').forEach(function(x){
+          x.setAttribute('aria-pressed', String(state[k].v===x.dataset.v));
+        });
+        save();
+      });
+    });
+    var ta=li.querySelector('.note');
+    if(st.n){ ta.value=st.n; }
+    grow(ta);
+    ta.addEventListener('input', function(){
+      state[k]=state[k]||{}; state[k].n=ta.value; grow(ta); save();
+    });
+  });
+
+  document.querySelectorAll('.qnote, .secnote').forEach(function(ta){
+    var k=ta.dataset.key;
+    if(state[k] && state[k].n){ ta.value=state[k].n; }
+    grow(ta);
+    ta.addEventListener('input', function(){
+      state[k]=state[k]||{}; state[k].n=ta.value; grow(ta); save();
+    });
+  });
+
+  // Eigen punten. Aparte sleutel in dezelfde state, zodat ze meegaan in kopie en download.
+  var lijst=document.getElementById('eigen');
+  var invoer=document.getElementById('addinput');
+  function eigen(){ return state.__eigen || (state.__eigen=[]); }
+  function toonEigen(){
+    lijst.innerHTML='';
+    eigen().forEach(function(tekst, i){
+      var li=document.createElement('li');
+      var mark=document.createElement('span'); mark.className='mark';
+      var sp=document.createElement('span'); sp.className='etxt'; sp.textContent=tekst;
+      var del=document.createElement('button');
+      del.type='button'; del.className='del'; del.textContent='Weg';
+      del.setAttribute('aria-label','Verwijder: '+tekst);
+      del.addEventListener('click', function(){ eigen().splice(i,1); save(); toonEigen(); });
+      li.appendChild(mark); li.appendChild(sp); li.appendChild(del);
+      lijst.appendChild(li);
+    });
+  }
+  function voegToe(){
+    var v=invoer.value.trim();
+    if(!v) return;
+    eigen().push(v); invoer.value=''; save(); toonEigen();
+    flash('Toegevoegd. Staat onderaan bij je eigen punten.');
+  }
+  document.getElementById('addbtn').addEventListener('click', voegToe);
+  invoer.addEventListener('keydown', function(e){
+    if(e.key==='Enter'){ e.preventDefault(); voegToe(); }
+  });
+  toonEigen();
+
+  var LABEL={gedaan:'GEDAAN',bezig:'MEE BEZIG',open:'NOG NIET',vervalt:'VERVALT'};
+  var overgeslagen=0;
+  function build(){
+    overgeslagen=0;
+    var out=['# Voorbeeldantwoorden','','Bron: voorbeeld uit de kit',''];
+    document.querySelectorAll('.meet').forEach(function(sec){
+      // Regels eerst verzamelen: een sectie waar niets is ingevuld hoort helemaal
+      // weg te blijven, niet als lege kop in de kopie te staan.
+      var regels=[];
+      sec.querySelectorAll('.item').forEach(function(li){
+        var s=state[li.dataset.key]||{};
+        if(!s.v && !(s.n||'').trim()){ overgeslagen++; return; }
+        if(li.classList.contains('kies')){
+          var b=s.v ? li.querySelector('.opt[data-v="'+s.v+'"]') : null;
+          regels.push('- '+li.querySelector('.ttl').textContent.trim());
+          regels.push('      keuze: '+(s.v ? s.v+' \u2014 '+(b?b.dataset.label:'') : 'geen keuze'));
+        } else {
+          regels.push('- ['+(LABEL[s.v]||'GEEN STATUS')+'] '+li.querySelector('.ttl').textContent.trim());
+        }
+        if((s.n||'').trim()) regels.push('      opmerking: '+s.n.trim());
+      });
+      var sn=sec.querySelector('.secnote');
+      if(sn){
+        var sv=((state[sn.dataset.key]||{}).n||'').trim();
+        if(sv) regels.push('- opmerking bij '+sn.dataset.titel+': '+sv);
+      }
+      if(!regels.length) return;
+      var m=sec.querySelector('.meta');
+      var suffix = m ? ' ('+m.textContent.split('\u00b7')[0].trim()+')' : '';
+      out.push('## '+sec.querySelector('h2').textContent.trim()+suffix,'');
+      out.push.apply(out, regels);
+      out.push('');
+    });
+    var qs=[];
+    document.querySelectorAll('.qs li').forEach(function(li){
+      var ta=li.querySelector('.qnote'), s=state[ta.dataset.key]||{};
+      if((s.n||'').trim()) qs.push('- '+li.querySelector('.qt').textContent.trim()+'\n      '+s.n.trim());
+    });
+    if(qs.length){ out.push('## Antwoorden op de open vragen','', qs.join('\n'), ''); }
+    if(eigen().length){
+      out.push('## Zelf toegevoegd','');
+      eigen().forEach(function(t){ out.push('- '+t); });
+      out.push('');
+    }
+    return out.join('\n');
+  }
+
+  function flash(msg){
+    var s=document.getElementById('status'), old=s.textContent;
+    s.textContent=msg;
+    setTimeout(function(){ s.textContent=old; }, 2600);
+  }
+
+  // Melden hoeveel er is overgeslagen, anders denk je klaar te zijn terwijl je dat niet bent.
+  function klaarmelding(){
+    return overgeslagen
+      ? 'Gekopieerd \u2014 ' + overgeslagen + (overgeslagen===1 ? ' punt' : ' punten') + ' nog niet ingevuld.'
+      : 'Gekopieerd, alles ingevuld. Plak het in Claude en ik verwerk het.';
+  }
+
+  // Terugval: in een ingesloten pagina en op een telefoon weigert de clipboard-API
+  // vaak stil. Dan zetten we de tekst zichtbaar neer zodat hij met de hand mee kan.
+  function toonTekst(txt, melding){
+    var blok=document.getElementById('uitvoerblok');
+    var veld=document.getElementById('uitvoertekst');
+    veld.value = txt || build();
+    blok.hidden=false;
+    blok.scrollIntoView({behavior:'smooth', block:'start'});
+    try{ veld.focus(); veld.setSelectionRange(0, veld.value.length); }catch(e){}
+    if(melding) flash(melding);
+  }
+
+  document.getElementById('show').addEventListener('click', function(){
+    toonTekst(null, 'Hieronder staat je tekst, houd hem ingedrukt om te kopieren.');
+  });
+
+  document.getElementById('copy').addEventListener('click', function(){
+    var txt=build();
+    var poging = (navigator.clipboard && navigator.clipboard.writeText)
+      ? navigator.clipboard.writeText(txt)
+      : Promise.reject();
+    poging.then(function(){
+      flash(klaarmelding());
+    }, function(){
+      var t=document.createElement('textarea');
+      t.value=txt; document.body.appendChild(t); t.select();
+      var gelukt=false;
+      try{ gelukt=document.execCommand('copy'); }catch(e){}
+      document.body.removeChild(t);
+      if(gelukt){ flash(klaarmelding()); }
+      else { toonTekst(txt, 'Kopieren mag hier niet, pak de tekst hieronder.'); }
+    });
+  });
+
+  document.getElementById('dl').addEventListener('click', function(){
+    var b=new Blob([build()],{type:'text/markdown'});
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(b);
+    a.download='voorbeeld-antwoorden.md';
+    a.click(); URL.revokeObjectURL(a.href);
+    flash('Opgeslagen in je Downloads.');
+  });
+
+  document.getElementById('clr').addEventListener('click', function(){
+    if(!confirm('Alle antwoorden op deze pagina wissen?')) return;
+    state={}; localStorage.removeItem(KEY); location.reload();
+  });
+
+  tally();
+  growAll();
+  window.addEventListener('load', growAll);
+  var rt; window.addEventListener('resize', function(){ clearTimeout(rt); rt=setTimeout(growAll,120); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+{
+  "datumLabel": "&middot; voorbeeldpagina",
+  "tabTitel": "Voorbeeld eind-artefact",
+  "eyebrow": "Eind-artefact &middot; voorbeeld",
+  "kop": "Zo ziet een afgesloten sessie eruit",
+  "lede": "Dit is een <b>voorbeeldpagina</b> met verzonnen inhoud, zodat je de bediening ziet zonder iets te installeren. Klik wat aan, druk onderaan op <b>Kopieer antwoorden</b>, en kijk wat er op je klembord staat. Dat blok plak je in het echt terug in de chat.",
+  "storageKey": "voorbeeld-eind-artefact",
+  "downloadNaam": "voorbeeld-antwoorden.md",
+  "kopieKop": "Voorbeeldantwoorden",
+  "bron": "voorbeeld uit de kit",
+  "nav": [
+    { "tekst": "Aannames", "url": "#aannames" },
+    { "tekst": "Vragen", "url": "#vragen" }
+  ],
+  "secties": [
+    {
+      "id": "gedaan",
+      "titel": "Wat er gedaan is",
+      "meta": "Feitelijk, met bestandsnamen en aantallen. Hier hoef je niets te doen; het staat er zodat je weet waar de rest over gaat.",
+      "intro": "Een gedaan-blok is een sectie zonder knoppen: alleen <code>ctx</code>-regels en onderaan een notitieveld. Klopt er iets niet, dan schrijf je dat daar.",
+      "items": [
+        {
+          "t": "Vier landingspagina's nagelopen op laadtijd",
+          "ctx": "Grootste winst zat in ongecomprimeerde hero-afbeeldingen: samen 4,1 MB terug naar 380 kB. De rest van de pagina is niet aangeraakt."
+        },
+        {
+          "t": "Formulier op de contactpagina losgekoppeld van de client-bundle",
+          "ctx": "De webhook-URL stond in de JavaScript die de bezoeker meekrijgt. Nu achter een serverless functie, met honeypot-veld."
+        },
+        {
+          "t": "Twee kapotte interne links gerepareerd",
+          "ctx": null
+        }
+      ],
+      "notitie": "Klopt dit beeld?",
+      "notitiePlaceholder": "Alleen als er iets niet klopt"
+    },
+    {
+      "id": "open",
+      "titel": "Wat er open staat",
+      "meta": "Vier statusknoppen per punt: Gedaan / Mee bezig / Nog niet / Vervalt.",
+      "items": [
+        {
+          "t": "Toegang tot het analytics-account regelen",
+          "ctx": "Zonder toegang kan de volgende sessie niet meten of de snelheidswinst ook conversie opleverde.",
+          "placeholder": "Bijvoorbeeld: heb ik gisteren gedeeld"
+        },
+        {
+          "t": "Beslissen of de oude blogposts mee migreren",
+          "ctx": "Achttien posts, waarvan er drie verkeer trekken. De andere vijftien kosten tijd en leveren op het oog niets op.",
+          "zwaar": true
+        },
+        {
+          "t": "Nieuwe teamfoto's aanleveren",
+          "ctx": "De huidige foto's staan er sinds 2023 en twee mensen staan er niet meer op."
+        }
+      ],
+      "notitie": "Iets vergeten?"
+    },
+    {
+      "id": "keuze",
+      "titel": "Eén besluit dat ik niet zelf kan nemen",
+      "meta": "Een keuzevraag: maximaal vijf opties, altijd één met een advies-label.",
+      "items": [
+        {
+          "t": "Wat doen we met die vijftien blogposts zonder verkeer?",
+          "ctx": "Migreren kost ongeveer een halve dag. Laten staan op het oude domein kan ook, zolang dat domein blijft draaien.",
+          "soort": "kies",
+          "opties": [
+            { "tekst": "Alleen de drie met verkeer migreren, de rest laten vervallen.", "advies": true },
+            { "tekst": "Alles migreren, ook wat niets doet." },
+            { "tekst": "Niets migreren, met een redirect naar de homepage." },
+            { "tekst": "Beslissen na een maand meten." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doc",
+      "titel": "Een tekst die jij moet accorderen",
+      "meta": "Moet je een document beoordelen, dan staat het voluit op de pagina. Niet als bestandspad — dan kun je de vraag niet beantwoorden zonder de pagina te verlaten.",
+      "docKop": "Concept mail aan de hostingpartij",
+      "doc": "Beste team,\n\nWij willen het domein van onze klant verhuizen naar een andere hostingomgeving. Kunnen jullie bevestigen dat de verhuiscode binnen vijf werkdagen wordt afgegeven, en of er lopende verplichtingen zijn die dat blokkeren?\n\nAlvast dank,",
+      "notitie": "Akkoord, of wat moet er anders?",
+      "notitiePlaceholder": "Bijvoorbeeld: korter, en noem de klantnaam niet"
+    },
+    {
+      "id": "aannames",
+      "titel": "Aannames, zwijgen is akkoord",
+      "meta": "Dit is zelf ingevuld. Zeg je niets, dan blijft het zo. De middelste kolom is het punt: daaraan zie je zelf of het misging.",
+      "tabel": {
+        "kop": ["Wat ik aannam", "Waaraan je ziet dat het mis is", "Terugdraaien"],
+        "rijen": [
+          [
+            "Afbeeldingen naar WebP, kwaliteit 82",
+            "Een foto ziet er korrelig uit op een groot scherm.",
+            "Originelen staan nog in <code>assets/origineel/</code>; opnieuw exporteren is één commando."
+          ],
+          [
+            "Het honeypot-veld heet <code>bot-field</code>, niet <code>company</code>",
+            "Er komen weer lege inzendingen binnen, of juist geen enkele meer.",
+            "Eén regel in het formulier."
+          ],
+          [
+            "Niets gedeployd — alles staat op een branch",
+            "<code>git log</code> op <code>main</code> toont vandaag geen commits van mij.",
+            "Niets te doen; er is niets live gegaan."
+          ]
+        ]
+      },
+      "notitie": "Een aanname die eruit moet?"
+    }
+  ],
+  "vragenTitel": "Twee dingen die ik niet zelf kan uitzoeken",
+  "vragenSub": "Vrije tekst, geen knoppen. Alles wat een antwoord van buiten de computer nodig heeft.",
+  "vragen": [
+    {
+      "vraag": "Blijft het oude domein na de migratie draaien?",
+      "toelichting": "Bepaalt of een redirect genoeg is of dat alles echt mee moet."
+    },
+    {
+      "vraag": "Wie levert de nieuwe teamfoto's aan, en wanneer ongeveer?",
+      "toelichting": "Geen datum nodig, een week is genoeg om de planning op te hangen."
+    }
+  ]
+}
